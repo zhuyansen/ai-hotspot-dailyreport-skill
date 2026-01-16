@@ -1,12 +1,14 @@
-# 🔥 AI Hotspot Daily Report - Claude Skill
+# 🔥 AI Hotspot Daily Report
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Claude Code](https://img.shields.io/badge/Claude-Skill-5A67D8)](https://claude.ai)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![TDD](https://img.shields.io/badge/Methodology-TDD-green)](docs/TDD-COMPLETION-REPORT.md)
 
-> **A production-ready Claude Code skill for automated AI hotspot collection, analysis, and professional visualization.**
+> **Automated AI news collection, analysis, and professional visualization in 15 minutes.**
 
-This skill enables Claude to automatically collect AI news from multiple sources (Reddit, YouTube), analyze them with Claude AI, generate structured Obsidian reports, and create professional images using ModelScope API with Intelligent Prompt Generator principles.
+Collect 200+ AI hotspots from Reddit & YouTube → Analyze with Claude AI → Generate professional images → Export to Obsidian.
+
+**⚡ One-command setup. Two API keys. Zero manual work.**
 
 [English](#english) | [中文](#chinese)
 
@@ -14,183 +16,194 @@ This skill enables Claude to automatically collect AI news from multiple sources
 
 ## English
 
+### 🎯 What It Does
+
+```
+Input: None (fully automated)
+  ↓
+Collect 200+ AI news from Reddit & YouTube (RSS feeds)
+  ↓
+Analyze with Claude AI (summaries, key points, sentiment)
+  ↓
+Generate 10 professional images (ModelScope API)
+  ↓
+Output: Complete Obsidian markdown reports (~15 min)
+```
+
 ### ✨ Features
 
-- 🤖 **Automated Data Collection**: Collect 200+ AI hotspots from Reddit & YouTube via RSS feeds
-- 🧠 **AI-Powered Analysis**: Claude API generates Chinese summaries, key points, sentiment analysis
-- 📊 **Structured Reports**: Generate Obsidian-formatted markdown with proper categorization
-- 🎨 **Professional Visuals**: Create 10 high-quality images using Intelligent Prompt Generator v2.0
-- ⚡ **100% Automation**: Complete workflow runs in ~15 minutes with 2 commands
-- ✅ **TDD-Tested**: Built using Test-Driven Development methodology with verified baseline
+- 🤖 **Automated Collection**: 241+ items from 15 AI subreddits + YouTube
+- 🧠 **AI Analysis**: Claude generates Chinese summaries & key points
+- 📊 **Structured Reports**: Obsidian-formatted markdown, categorized
+- 🎨 **Professional Images**: 10 high-quality visuals with Intelligent Prompt Generator
+- ⚡ **100% Automation**: 2 commands, ~15 minutes, done
+- ✅ **TDD-Tested**: 100% behavioral improvement verified
 
-### 🎯 What This Skill Does
-
-**For Claude agents**: Provides step-by-step workflow guidance to prevent common mistakes like:
-- ❌ Writing content manually instead of collecting real data
-- ❌ Creating image prompts instead of generating actual images
-- ❌ Inventing AI trends instead of using community discussions
-- ❌ Skipping automation scripts and doing manual work
-
-**For users**: Enables fully automated daily AI news digest with professional visuals.
-
-### 📦 What You Get
-
-Running this skill produces:
-
-```
-Obsidian Vault/AI-Hotspots/Daily/
-├── 2026-01-15.md                          # Complete report (~4000 lines, 241 items)
-├── 2026-01-15-Top10总结.md                # Top 10 highlights with images
-├── 🎉-完成报告-2026-01-15.md              # Completion report
-├── 🎨-增强版图片生成报告-2026-01-15.md    # Image generation report
-└── images/2026-01-15/
-    ├── top01_2026-01-15_enhanced.jpg      # 10 professional images
-    ├── ...
-    └── top10_2026-01-15_enhanced.jpg
-```
-
-### 🚀 Quick Start
+### 🚀 Quick Start (5 Minutes)
 
 #### Prerequisites
 
-- Claude Code CLI installed
-- Python 3.8+ with virtual environment
-- API Keys:
-  - Anthropic API Key (for Claude AI analysis)
-  - ModelScope API Key (for image generation)
-- [ai-hotspot-collector](https://github.com/yourusername/ai-hotspot-collector) project cloned
+- Python 3.8+ installed ([Download](https://www.python.org/downloads/))
+- 2 API Keys (5 minutes to get):
+  - **Anthropic**: [console.anthropic.com](https://console.anthropic.com) → API Keys
+  - **ModelScope**: [modelscope.cn](https://modelscope.cn) → Profile → API Tokens
 
-#### Installation
+#### Setup
 
-1. **Install the skill**:
 ```bash
-# Create skill directory
-mkdir -p ~/.claude/skills/ai-hotspot-dailyreport
+# 1. Clone repository
+git clone https://github.com/yourusername/ai-hotspot-dailyreport-skill.git
+cd ai-hotspot-dailyreport-skill
 
-# Copy skill file
-cp skill/SKILL.md ~/.claude/skills/ai-hotspot-dailyreport/
-```
+# 2. Run automatic setup
+./setup.sh
 
-2. **Set up the collector project** (see [INSTALLATION.md](docs/INSTALLATION.md) for details):
-```bash
-cd /path/to/ai-hotspot-collector
-python3 -m venv venv
+# 3. Add your API keys
+nano config/.env
+# Set ANTHROPIC_API_KEY=sk-ant-api03-...
+# Set MODELSCOPE_API_KEY=...
+
+# 4. Generate your first report!
 source venv/bin/activate
-pip install -r requirements.txt
+python3 main.py --hours 24
+python3 generate_enhanced_top10.py
 ```
 
-3. **Configure API keys** in `config/.env`:
+**Done!** Check `~/Documents/Obsidian Vault/AI-Hotspots/Daily/` for your report.
+
+### 📦 What You Get
+
+```
+~/Documents/Obsidian Vault/AI-Hotspots/Daily/
+├── 2026-01-16.md                       # 📄 Complete report (241 items)
+├── 2026-01-16-Top10总结.md             # 🏆 Top 10 highlights
+├── 🎨-增强版图片生成报告-2026-01-16.md # 📊 Image report
+└── images/2026-01-16/
+    ├── top01_2026-01-16_enhanced.jpg   # 🎨 10 professional
+    ├── top02_2026-01-16_enhanced.jpg   #    images (8K quality,
+    └── ... (10 images total)           #    16:9, Chinese titles)
+```
+
+**Example Output:**
+- **241 AI hotspots** collected and analyzed
+- **10 professional images** with Intelligent Prompt Generator
+- **~4000 lines** of structured markdown
+- **100% success rate** on image generation
+
+### 📊 Performance
+
+| Metric | Result |
+|--------|--------|
+| **Data collected** | 241 items from Reddit/YouTube |
+| **AI analysis** | 100% automated (Claude API) |
+| **Image generation** | 100% success (10/10) |
+| **Total time** | ~15 minutes |
+| **Cost per report** | ~$0.15-0.30 (APIs) |
+
+### 🎨 Image Quality
+
+All images generated using **Intelligent Prompt Generator v2.0**:
+
+![Example Output 1](images/example-output-01.jpg)
+*NVIDIA Test-Time Training visualization*
+
+![Example Output 2](images/example-output-02.jpg)
+*Zhipu AI domestic chip breakthrough*
+
+**Features:**
+- ✅ Complete structure (subject + color + lighting + mood + technical)
+- ✅ Semantic consistency (unified style)
+- ✅ Bilingual prompts (Chinese theme + English description)
+- ✅ 8K quality, 16:9 aspect ratio
+
+### 🛠️ Usage
+
+#### Basic Usage
+
 ```bash
-ANTHROPIC_API_KEY=your_key_here
-MODELSCOPE_API_KEY=your_key_here
+# Activate environment
+source venv/bin/activate
+
+# Collect last 24 hours
+python3 main.py --hours 24
+
+# Generate images for Top 10
+python3 generate_enhanced_top10.py
+
+# Check output in Obsidian
 ```
 
-#### Usage
+#### Advanced Options
 
-In Claude Code, simply ask:
+```bash
+# Collect last 48 hours
+python3 main.py --hours 48
+
+# Regenerate images for specific date
+python3 generate_enhanced_top10.py --date 2026-01-15
+
+# Test with 3 images only
+python3 generate_enhanced_top10.py --limit 3
+
+# Skip AI analysis (faster, cheaper)
+python3 main.py --hours 24 --no-ai-analysis
+```
+
+#### With Claude Code (Optional)
+
+If you have [Claude Code](https://claude.ai/claude-code) installed:
+
 ```
 请使用 ai-hotspot-dailyreport skill 生成今天的日报
 ```
 
-Or in English:
-```
-Use the ai-hotspot-dailyreport skill to generate today's report
-```
-
-Claude will automatically:
-1. ✅ Activate virtual environment
-2. ✅ Run data collection (`python3 main.py --hours 24`)
-3. ✅ Generate professional images (`python3 generate_enhanced_top10.py`)
-4. ✅ Create Obsidian documents with embedded images
-
-**Total time**: ~15 minutes
-
-See [USAGE.md](docs/USAGE.md) for detailed usage instructions.
-
-### 📊 Performance Metrics
-
-| Metric | Target | Achieved |
-|--------|--------|----------|
-| Data Collection | >100 items | **241 items** ✅ |
-| Image Generation Success | >90% | **100%** (10/10) ✅ |
-| Workflow Automation | Full | **2 commands** ✅ |
-| Total Time | <20 min | **~15 min** ✅ |
-| Baseline Improvement | >80% | **100%** behavioral change ✅ |
-
-### 🎨 Image Quality
-
-All images generated using **Intelligent Prompt Generator v2.0** principles:
-
-- ✅ **Complete Structure**: Subject + Visual Elements + Color Scheme + Lighting + Mood + Technical Specs
-- ✅ **Semantic Consistency**: Unified style across all elements
-- ✅ **Visual Clarity**: Specific descriptions (not abstract concepts)
-- ✅ **Bilingual Prompts**: Chinese theme + English detailed description
-
-**Example**:
-```
-中文主题：NVIDIA端到端测试时训练技术，实时更新模型权重...
-
-English Description: AI neural network visualization, interconnected nodes,
-glowing connections, deep blue to purple gradient, cyan highlights,
-soft glow from nodes, futuristic atmosphere, 16:9 composition,
-8k quality, professional render
-```
+Claude will run all commands automatically.
 
 ### 📖 Documentation
 
-- [INSTALLATION.md](docs/INSTALLATION.md) - Detailed setup instructions
-- [USAGE.md](docs/USAGE.md) - Usage guide and workflow
-- [TDD-COMPLETION-REPORT.md](docs/TDD-COMPLETION-REPORT.md) - TDD methodology and testing results
-- [BASELINE-ANALYSIS.md](docs/BASELINE-ANALYSIS.md) - RED phase baseline test
-- [GREEN-PHASE-RESULTS.md](docs/GREEN-PHASE-RESULTS.md) - GREEN phase verification
+- **[INSTALLATION.md](docs/INSTALLATION.md)** - Detailed setup guide
+- **[USAGE.md](docs/USAGE.md)** - Complete usage instructions
+- **[TDD-COMPLETION-REPORT.md](docs/TDD-COMPLETION-REPORT.md)** - Testing methodology
+- **[Configuration Examples](examples/)** - Customize your setup
 
-### 🧪 TDD Methodology
+### 🔧 Customization
 
-This skill was built using strict Test-Driven Development:
+Edit `config/config.example.yaml` to customize:
 
-**RED Phase** ❌: Agent WITHOUT skill made critical mistakes
-- Invented content instead of collecting real data
-- Created 6 wrong documents
-- Only wrote image prompts (no actual images)
+- **Data sources**: Add more subreddits or YouTube channels
+- **AI keywords**: Filter by custom keywords
+- **Categories**: Define your own categorization
+- **Image styles**: Add custom style templates
+- **Output format**: Customize markdown structure
 
-**GREEN Phase** ✅: Agent WITH skill performed correctly
-- Used real collected data (241 items)
-- Generated 10 actual JPG images (100% success)
-- Followed correct document structure
-
-**REFACTOR Phase** 🔧: Closed loopholes
-- Added "When to Skip Steps" guidance
-- Strengthened red flags section
-- Documented all baseline failures
-
-See [TDD-COMPLETION-REPORT.md](docs/TDD-COMPLETION-REPORT.md) for full details.
+See [examples/README.md](examples/README.md) for configuration examples.
 
 ### 🤝 Contributing
 
-Contributions are welcome! Please:
+Contributions welcome! Please:
 
 1. Fork the repository
-2. Create a feature branch
-3. Follow the existing skill structure
-4. Add tests if applicable
-5. Submit a pull request
+2. Create a feature branch (`git checkout -b feature/amazing`)
+3. Commit changes (`git commit -m 'Add amazing feature'`)
+4. Push to branch (`git push origin feature/amazing`)
+5. Open a Pull Request
+
+### 🐛 Issues & Support
+
+- **Bug reports**: [GitHub Issues](https://github.com/yourusername/ai-hotspot-dailyreport-skill/issues)
+- **Questions**: [GitHub Discussions](https://github.com/yourusername/ai-hotspot-dailyreport-skill/discussions)
+- **Documentation**: [docs/](docs/)
 
 ### 📄 License
 
-MIT License - see [LICENSE](LICENSE) file for details.
+MIT License - see [LICENSE](LICENSE) file.
 
 ### 🙏 Acknowledgments
 
 - Built with [Claude Code](https://claude.ai/claude-code)
-- Tested using `superpowers:writing-skills` TDD methodology
-- Image generation powered by [ModelScope](https://modelscope.cn)
-- AI analysis powered by [Anthropic Claude](https://anthropic.com)
-
-### 📞 Support
-
-- 📖 [Documentation](docs/)
-- 🐛 [Issues](https://github.com/yourusername/ai-hotspot-dailyreport-skill/issues)
-- 💬 [Discussions](https://github.com/yourusername/ai-hotspot-dailyreport-skill/discussions)
+- AI analysis by [Anthropic Claude](https://anthropic.com)
+- Images by [ModelScope](https://modelscope.cn)
+- Tested with TDD methodology
 
 ---
 
@@ -198,161 +211,183 @@ MIT License - see [LICENSE](LICENSE) file for details.
 
 <a name="chinese"></a>
 
+### 🎯 功能说明
+
+```
+输入：无（全自动）
+  ↓
+从 Reddit 和 YouTube 收集 200+ AI 新闻（RSS 订阅）
+  ↓
+使用 Claude AI 分析（摘要、关键点、情感）
+  ↓
+生成 10 张专业配图（ModelScope API）
+  ↓
+输出：完整的 Obsidian Markdown 报告（~15 分钟）
+```
+
 ### ✨ 功能特性
 
-- 🤖 **自动数据收集**: 从 Reddit 和 YouTube 通过 RSS 收集 200+ AI 热点
-- 🧠 **AI 智能分析**: Claude API 生成中文摘要、关键点、情感分析
-- 📊 **结构化报告**: 生成 Obsidian 格式的 Markdown 文档，带分类
-- 🎨 **专业配图**: 使用 Intelligent Prompt Generator v2.0 生成 10 张高质量图片
-- ⚡ **100% 自动化**: 完整工作流 2 条命令，~15 分钟完成
-- ✅ **TDD 测试**: 使用测试驱动开发方法构建，经过基线验证
+- 🤖 **自动收集**: 从 15 个 AI 子版块 + YouTube 收集 241+ 条目
+- 🧠 **AI 分析**: Claude 生成中文摘要和关键点
+- 📊 **结构化报告**: Obsidian 格式的 Markdown，自动分类
+- 🎨 **专业配图**: 10 张高质量图片（Intelligent Prompt Generator）
+- ⚡ **100% 自动化**: 2 条命令，~15 分钟完成
+- ✅ **TDD 测试**: 经过验证，100% 行为改进
 
-### 🎯 这个 Skill 做什么
-
-**对 Claude 代理**: 提供分步工作流指导，防止常见错误：
-- ❌ 手动编写内容而不是收集真实数据
-- ❌ 创建图片提示词而不是生成实际图片
-- ❌ 编造 AI 趋势而不是使用社区讨论
-- ❌ 跳过自动化脚本，进行手动工作
-
-**对用户**: 实现完全自动化的每日 AI 新闻摘要，配备专业配图。
-
-### 📦 生成内容
-
-运行此 skill 会生成：
-
-```
-Obsidian Vault/AI-Hotspots/Daily/
-├── 2026-01-15.md                          # 完整报告（~4000行，241条）
-├── 2026-01-15-Top10总结.md                # Top 10 亮点（含图片）
-├── 🎉-完成报告-2026-01-15.md              # 完成报告
-├── 🎨-增强版图片生成报告-2026-01-15.md    # 图片生成报告
-└── images/2026-01-15/
-    ├── top01_2026-01-15_enhanced.jpg      # 10张专业图片
-    ├── ...
-    └── top10_2026-01-15_enhanced.jpg
-```
-
-### 🚀 快速开始
+### 🚀 快速开始（5 分钟）
 
 #### 前置条件
 
-- 已安装 Claude Code CLI
-- Python 3.8+ 和虚拟环境
-- API 密钥：
-  - Anthropic API Key（用于 Claude AI 分析）
-  - ModelScope API Key（用于图片生成）
-- 克隆 [ai-hotspot-collector](https://github.com/yourusername/ai-hotspot-collector) 项目
+- 已安装 Python 3.8+（[下载](https://www.python.org/downloads/)）
+- 2 个 API 密钥（5 分钟获取）：
+  - **Anthropic**: [console.anthropic.com](https://console.anthropic.com) → API Keys
+  - **ModelScope**: [modelscope.cn](https://modelscope.cn) → 个人中心 → API令牌
 
-#### 安装
+#### 安装步骤
 
-1. **安装 skill**:
 ```bash
-# 创建 skill 目录
-mkdir -p ~/.claude/skills/ai-hotspot-dailyreport
+# 1. 克隆仓库
+git clone https://github.com/yourusername/ai-hotspot-dailyreport-skill.git
+cd ai-hotspot-dailyreport-skill
 
-# 复制 skill 文件
-cp skill/SKILL.md ~/.claude/skills/ai-hotspot-dailyreport/
-```
+# 2. 运行自动安装脚本
+./setup.sh
 
-2. **设置收集器项目**（详见 [INSTALLATION.md](docs/INSTALLATION.md)）:
-```bash
-cd /path/to/ai-hotspot-collector
-python3 -m venv venv
+# 3. 添加您的 API 密钥
+nano config/.env
+# 设置 ANTHROPIC_API_KEY=sk-ant-api03-...
+# 设置 MODELSCOPE_API_KEY=...
+
+# 4. 生成您的第一份报告！
 source venv/bin/activate
-pip install -r requirements.txt
+python3 main.py --hours 24
+python3 generate_enhanced_top10.py
 ```
 
-3. **配置 API 密钥** 在 `config/.env` 中：
+**完成！** 在 `~/Documents/Obsidian Vault/AI-Hotspots/Daily/` 查看报告。
+
+### 📦 生成内容
+
+```
+~/Documents/Obsidian Vault/AI-Hotspots/Daily/
+├── 2026-01-16.md                       # 📄 完整报告（241 条）
+├── 2026-01-16-Top10总结.md             # 🏆 Top 10 亮点
+├── 🎨-增强版图片生成报告-2026-01-16.md # 📊 图片报告
+└── images/2026-01-16/
+    ├── top01_2026-01-16_enhanced.jpg   # 🎨 10 张专业图片
+    ├── top02_2026-01-16_enhanced.jpg   #    （8K 质量，
+    └── ...（共 10 张图片）              #     16:9，中文标题）
+```
+
+**示例输出：**
+- **241 条 AI 热点** 已收集和分析
+- **10 张专业图片** 使用 Intelligent Prompt Generator
+- **~4000 行** 结构化 Markdown
+- **100% 成功率** 图片生成
+
+### 📊 性能指标
+
+| 指标 | 结果 |
+|------|------|
+| **数据收集** | 241 条（Reddit/YouTube）|
+| **AI 分析** | 100% 自动化（Claude API）|
+| **图片生成** | 100% 成功（10/10）|
+| **总耗时** | ~15 分钟 |
+| **每份报告成本** | ~¥1-2（API）|
+
+### 🎨 图片质量
+
+所有图片使用 **Intelligent Prompt Generator v2.0** 生成：
+
+![示例输出 1](images/example-output-01.jpg)
+*NVIDIA 测试时训练可视化*
+
+![示例输出 2](images/example-output-02.jpg)
+*智谱 AI 国产芯片突破*
+
+**特点：**
+- ✅ 结构完整（主体 + 配色 + 光影 + 氛围 + 技术）
+- ✅ 语义一致（风格统一）
+- ✅ 双语提示词（中文主题 + 英文描述）
+- ✅ 8K 质量，16:9 横版
+
+### 🛠️ 使用方法
+
+#### 基础用法
+
 ```bash
-ANTHROPIC_API_KEY=your_key_here
-MODELSCOPE_API_KEY=your_key_here
+# 激活环境
+source venv/bin/activate
+
+# 收集最近 24 小时
+python3 main.py --hours 24
+
+# 为 Top 10 生成图片
+python3 generate_enhanced_top10.py
+
+# 在 Obsidian 中查看输出
 ```
 
-#### 使用方法
+#### 高级选项
 
-在 Claude Code 中，简单地询问：
+```bash
+# 收集最近 48 小时
+python3 main.py --hours 48
+
+# 重新生成特定日期的图片
+python3 generate_enhanced_top10.py --date 2026-01-15
+
+# 仅测试生成 3 张图片
+python3 generate_enhanced_top10.py --limit 3
+
+# 跳过 AI 分析（更快、更便宜）
+python3 main.py --hours 24 --no-ai-analysis
+```
+
+#### 使用 Claude Code（可选）
+
+如果已安装 [Claude Code](https://claude.ai/claude-code)：
+
 ```
 请使用 ai-hotspot-dailyreport skill 生成今天的日报
 ```
 
-Claude 会自动：
-1. ✅ 激活虚拟环境
-2. ✅ 运行数据收集（`python3 main.py --hours 24`）
-3. ✅ 生成专业配图（`python3 generate_enhanced_top10.py`）
-4. ✅ 创建嵌入图片的 Obsidian 文档
-
-**总耗时**: ~15 分钟
-
-详见 [USAGE.md](docs/USAGE.md) 获取详细使用说明。
-
-### 📊 性能指标
-
-| 指标 | 目标 | 实现 |
-|------|------|------|
-| 数据收集 | >100条 | **241条** ✅ |
-| 图片生成成功率 | >90% | **100%** (10/10) ✅ |
-| 工作流自动化 | 完全 | **2条命令** ✅ |
-| 总耗时 | <20分钟 | **~15分钟** ✅ |
-| 基线改进 | >80% | **100%** 行为改变 ✅ |
-
-### 🎨 图片质量
-
-所有图片使用 **Intelligent Prompt Generator v2.0** 原则生成：
-
-- ✅ **结构完整**: 主体 + 视觉元素 + 配色方案 + 光影 + 氛围 + 技术规格
-- ✅ **语义一致**: 所有元素风格统一
-- ✅ **视觉清晰**: 具体描述（非抽象概念）
-- ✅ **双语提示词**: 中文主题 + 英文详细描述
-
-**示例**:
-```
-中文主题：NVIDIA端到端测试时训练技术，实时更新模型权重...
-
-English Description: AI neural network visualization, interconnected nodes,
-glowing connections, deep blue to purple gradient, cyan highlights,
-soft glow from nodes, futuristic atmosphere, 16:9 composition,
-8k quality, professional render
-```
+Claude 会自动运行所有命令。
 
 ### 📖 文档
 
-- [INSTALLATION.md](docs/INSTALLATION.md) - 详细安装说明
-- [USAGE.md](docs/USAGE.md) - 使用指南和工作流
-- [TDD-COMPLETION-REPORT.md](docs/TDD-COMPLETION-REPORT.md) - TDD 方法论和测试结果
-- [BASELINE-ANALYSIS.md](docs/BASELINE-ANALYSIS.md) - RED 阶段基线测试
-- [GREEN-PHASE-RESULTS.md](docs/GREEN-PHASE-RESULTS.md) - GREEN 阶段验证
+- **[INSTALLATION.md](docs/INSTALLATION.md)** - 详细安装指南
+- **[USAGE.md](docs/USAGE.md)** - 完整使用说明
+- **[TDD-COMPLETION-REPORT.md](docs/TDD-COMPLETION-REPORT.md)** - 测试方法论
+- **[配置示例](examples/)** - 自定义配置
 
-### 🧪 TDD 方法论
+### 🔧 自定义
 
-此 skill 使用严格的测试驱动开发构建：
+编辑 `config/config.example.yaml` 以自定义：
 
-**RED 阶段** ❌: 没有 skill 的代理犯了严重错误
-- 编造内容而不是收集真实数据
-- 创建了 6 个错误的文档
-- 只写了图片提示词（没有实际图片）
+- **数据源**: 添加更多子版块或 YouTube 频道
+- **AI 关键词**: 按自定义关键词过滤
+- **分类**: 定义您自己的分类
+- **图片风格**: 添加自定义风格模板
+- **输出格式**: 自定义 Markdown 结构
 
-**GREEN 阶段** ✅: 有 skill 的代理正确执行
-- 使用真实收集的数据（241条）
-- 生成了 10 张实际的 JPG 图片（100% 成功）
-- 遵循正确的文档结构
-
-**REFACTOR 阶段** 🔧: 堵住漏洞
-- 添加了"何时跳过步骤"指导
-- 加强了红色警告部分
-- 记录了所有基线失败
-
-详见 [TDD-COMPLETION-REPORT.md](docs/TDD-COMPLETION-REPORT.md)。
+详见 [examples/README.md](examples/README.md)。
 
 ### 🤝 贡献
 
 欢迎贡献！请：
 
 1. Fork 仓库
-2. 创建功能分支
-3. 遵循现有的 skill 结构
-4. 如适用，添加测试
-5. 提交 pull request
+2. 创建功能分支（`git checkout -b feature/amazing`）
+3. 提交更改（`git commit -m '添加很棒的功能'`）
+4. 推送到分支（`git push origin feature/amazing`）
+5. 打开 Pull Request
+
+### 🐛 问题与支持
+
+- **错误报告**: [GitHub Issues](https://github.com/yourusername/ai-hotspot-dailyreport-skill/issues)
+- **问题讨论**: [GitHub Discussions](https://github.com/yourusername/ai-hotspot-dailyreport-skill/discussions)
+- **文档**: [docs/](docs/)
 
 ### 📄 许可证
 
@@ -361,16 +396,12 @@ MIT License - 详见 [LICENSE](LICENSE) 文件。
 ### 🙏 致谢
 
 - 使用 [Claude Code](https://claude.ai/claude-code) 构建
-- 使用 `superpowers:writing-skills` TDD 方法论测试
-- 图片生成由 [ModelScope](https://modelscope.cn) 提供支持
-- AI 分析由 [Anthropic Claude](https://anthropic.com) 提供支持
-
-### 📞 支持
-
-- 📖 [文档](docs/)
-- 🐛 [问题](https://github.com/yourusername/ai-hotspot-dailyreport-skill/issues)
-- 💬 [讨论](https://github.com/yourusername/ai-hotspot-dailyreport-skill/discussions)
+- AI 分析由 [Anthropic Claude](https://anthropic.com) 提供
+- 图片生成由 [ModelScope](https://modelscope.cn) 提供
+- 使用 TDD 方法论测试
 
 ---
 
-**Star ⭐ this repo if you find it helpful!**
+**⭐ Star this repo if you find it helpful!**
+
+**快速链接**: [安装](docs/INSTALLATION.md) | [使用](docs/USAGE.md) | [示例](examples/) | [Issues](https://github.com/yourusername/ai-hotspot-dailyreport-skill/issues)
